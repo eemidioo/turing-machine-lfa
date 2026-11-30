@@ -1,0 +1,117 @@
+# Reconhecedor de palindromos no alfabeto {a, b}*
+# Estrategia: apaga o primeiro simbolo, vai ate o fim, confere se o ultimo
+# e igual, apaga o ultimo e volta ao inicio ate a fita ficar vazia.
+
+build palindromo
+    blank '_'
+
+    state q0 initial
+    state qFimA
+    state qFimB
+    state qVerA
+    state qVerB
+    state qVolta
+    state qAccept accept
+    state qReject reject
+
+    # Inicio: le o primeiro simbolo da esquerda
+    task q0, 'a'
+        write blank
+        move R
+    endtask qFimA
+
+    task q0, 'b'
+        write blank
+        move R
+    endtask qFimB
+
+    task q0, blank
+        write blank
+        move S
+    endtask qAccept
+
+    # Vai ate o final da palavra lembrando que leu 'a'
+    task qFimA, 'a'
+        write 'a'
+        move R
+    endtask qFimA
+
+    task qFimA, 'b'
+        write 'b'
+        move R
+    endtask qFimA
+
+    task qFimA, blank
+        write blank
+        move L
+    endtask qVerA
+
+    # Confere se o ultimo simbolo tambem e 'a' (ou vazio, se tamanho impar)
+    task qVerA, 'a'
+        write blank
+        move L
+    endtask qVolta
+
+    task qVerA, blank
+        write blank
+        move S
+    endtask qAccept
+
+    task qVerA, 'b'
+        write 'b'
+        move S
+    endtask qReject
+
+    # Vai ate o final da palavra lembrando que leu 'b'
+    task qFimB, 'a'
+        write 'a'
+        move R
+    endtask qFimB
+
+    task qFimB, 'b'
+        write 'b'
+        move R
+    endtask qFimB
+
+    task qFimB, blank
+        write blank
+        move L
+    endtask qVerB
+
+    # Confere se o ultimo simbolo tambem e 'b' (ou vazio, se tamanho impar)
+    task qVerB, 'b'
+        write blank
+        move L
+    endtask qVolta
+
+    task qVerB, blank
+        write blank
+        move S
+    endtask qAccept
+
+    task qVerB, 'a'
+        write 'a'
+        move S
+    endtask qReject
+
+    # Volta para o inicio da parte ainda nao verificada
+    task qVolta, 'a'
+        write 'a'
+        move L
+    endtask qVolta
+
+    task qVolta, 'b'
+        write 'b'
+        move L
+    endtask qVolta
+
+    task qVolta, blank
+        write blank
+        move R
+    endtask q0
+endbuild
+
+tape "abba" into palindromo
+# Outros testes (troque o texto acima para testar):
+# Aceita : "", "a", "aba", "abba", "ababa"
+# Rejeita: "ab", "aab", "abbaa"

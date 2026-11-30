@@ -7,8 +7,8 @@ RELEASE_FLAGS := -O2 -DNDEBUG
 BUILD_DIR := build
 BIN := $(BUILD_DIR)/tm
 
-SRC := main.c src/tm_lexer.c src/tm_parser.c
-HDR := src/tm_lexer.h src/tm_parser.h
+SRC := main.c src/tm_lexer.c src/tm_parser.c src/tm_exec.c
+HDR := src/tm_lexer.h src/tm_parser.h src/tm_exec.h
 
 .PHONY: all debug release run clean
 

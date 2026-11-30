@@ -1,5 +1,6 @@
 // tm_parser.c
 #include "tm_parser.h"
+#include "tm_exec.h"
 
 int 	TMReadLine(FILE* file, char** line, size_t *cap)
 {
@@ -74,7 +75,9 @@ int		TMReadFile(const char* path)
 	
 	TokenIter iter = {.arr = &tokArr, .index = 0};
 	InstList list = TMParseFunction(&iter);
-	TMGetInstructions(list);
+	//TMGetInstructions(list);
+	TMExecuteProgram(list);
+	da_free(&list);
 	
 	free(line);
 	fclose(tmf);
@@ -247,7 +250,7 @@ static bool		TMParseWrite(TokenIter* iter, Instruction* inst)
 
     Token* tok = tokenPeek(iter);
     if(tok == NULL || (tok->type != CMD_CHAR && tok->type != CMD_BLANK))        goto error;
-    inst->param.symbol = tok->data[0];
+    inst->param.symbol = (tok->type == CMD_BLANK) ? '\0' : tok->data[0];
     tokenConsume(iter);
 
     if(!TMFinishInstruction(iter))        		goto error;
@@ -312,7 +315,7 @@ static bool		TMParseTask(TokenIter* iter, Instruction* inst)
 	
 	inst->action 	= ACTION_TASK;
 	strcpy(inst->param.task.state, tokState->data);
-	inst->param.task.symbol 	= tokSymbol->data[0];
+	inst->param.task.symbol = (tokSymbol->type == CMD_BLANK) ? '\0' : tokSymbol->data[0];
 
     return true;
 
