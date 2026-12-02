@@ -92,7 +92,7 @@ int		TMReadFile(const char* path)
 	return 1;
 }
 
-static size_t	TMLineOf(TokenIter* iter, size_t index)
+size_t	TMLineOf(TokenIter* iter, size_t index)
 {
 	size_t line = 1;
 
@@ -103,7 +103,7 @@ static size_t	TMLineOf(TokenIter* iter, size_t index)
 	return line;
 }	
 
-static void		TMReportError(TokenIter* iter)
+void		TMReportError(TokenIter* iter)
 {
 	size_t line = TMLineOf(iter, iter->index);
 
@@ -127,7 +127,7 @@ static void		TMReportError(TokenIter* iter)
 		fprintf(stderr, "Erro de sintaxe (linha %zu, coluna %zu): instrução inválida iniciada em '%s'\n", line, first->col, first->data);
 }
 	
-static void		TMSkipLine(TokenIter* iter)
+void		TMSkipLine(TokenIter* iter)
 {
 	Token* t;
 
@@ -137,7 +137,7 @@ static void		TMSkipLine(TokenIter* iter)
 	tokenMatch(iter, CMD_NL);
 }
 
-static bool TMReadParam(TokenIter* iter,   Command expected,  char* dest,  size_t capacity)
+bool TMReadParam(TokenIter* iter,   Command expected,  char* dest,  size_t capacity)
 {
     Token* tok = tokenPeek(iter);
 
@@ -154,14 +154,14 @@ static bool TMReadParam(TokenIter* iter,   Command expected,  char* dest,  size_
     return true;
 }
 
-static bool TMFinishInstruction(TokenIter* iter)
+bool TMFinishInstruction(TokenIter* iter)
 {
     Token* tok = tokenPeek(iter);
 
     return tok == NULL ||  tok->type == CMD_NL || tok->type == CMD_EOF;
 }
 
-static bool		TMParseBuild(TokenIter* iter, Instruction* inst)
+bool		TMParseBuild(TokenIter* iter, Instruction* inst)
 {
 	size_t start = iter->index;
 
@@ -178,7 +178,7 @@ static bool		TMParseBuild(TokenIter* iter, Instruction* inst)
 		return false;
 }
 
-static bool TMParseEndBuild(TokenIter* iter, Instruction* inst)
+bool TMParseEndBuild(TokenIter* iter, Instruction* inst)
 {
     Token* tok = tokenPeek(iter);
 
@@ -192,7 +192,7 @@ static bool TMParseEndBuild(TokenIter* iter, Instruction* inst)
     return TMCheckLineEnd(iter);
 }
 
-static bool TMParseState(TokenIter* iter, Instruction* inst)
+bool TMParseState(TokenIter* iter, Instruction* inst)
 {
     size_t start = iter->index;
 
@@ -241,7 +241,7 @@ static bool TMParseState(TokenIter* iter, Instruction* inst)
 		return false;
 }
 
-static bool		TMParseWrite(TokenIter* iter, Instruction* inst)
+bool		TMParseWrite(TokenIter* iter, Instruction* inst)
 {
 	size_t start = iter->index;
 
@@ -262,7 +262,7 @@ static bool		TMParseWrite(TokenIter* iter, Instruction* inst)
 		return false;
 }
 
-static bool TMParseMove(TokenIter* iter, Instruction* inst)
+bool TMParseMove(TokenIter* iter, Instruction* inst)
 {
     size_t start = iter->index;
 
@@ -297,7 +297,7 @@ static bool TMParseMove(TokenIter* iter, Instruction* inst)
 		return false;
 }
 
-static bool		TMParseTask(TokenIter* iter, Instruction* inst)
+bool		TMParseTask(TokenIter* iter, Instruction* inst)
 {
 	size_t start = iter->index;
 
@@ -325,7 +325,7 @@ static bool		TMParseTask(TokenIter* iter, Instruction* inst)
 	
 }
 
-static bool TMParseEndTask(TokenIter* iter, Instruction* inst)
+bool TMParseEndTask(TokenIter* iter, Instruction* inst)
 {
     Token* tok = tokenPeek(iter);
 
@@ -342,7 +342,7 @@ static bool TMParseEndTask(TokenIter* iter, Instruction* inst)
     return TMCheckLineEnd(iter);
 }
 
-static bool		TMParseTape(TokenIter* iter, Instruction* inst)
+bool		TMParseTape(TokenIter* iter, Instruction* inst)
 {
 	size_t start = iter->index;
 
@@ -370,7 +370,7 @@ static bool		TMParseTape(TokenIter* iter, Instruction* inst)
 		return false;
 }
 
-static bool		TMParseBlank(TokenIter* iter, Instruction* inst)
+bool		TMParseBlank(TokenIter* iter, Instruction* inst)
 {
 	size_t start = iter->index;
 	
@@ -391,7 +391,7 @@ static bool		TMParseBlank(TokenIter* iter, Instruction* inst)
 		return false;
 }
 
-static bool		TMParseLimit(TokenIter* iter, Instruction* inst)
+bool		TMParseLimit(TokenIter* iter, Instruction* inst)
 {
 	size_t start = iter->index;
 

@@ -11,11 +11,8 @@
 #include <ctype.h>			// para usar: isalpha, isdigit, isalnum
 #include <sys/stat.h>		// para usar: stat (usado em pathIsDir)
 
-// ---------- Tokens ----------
-
-/* 	
-	Tipos de token (Command).
-	Cada pedaço do texto lido vira um token com um destes tipos:
+// ---------- Tokens ----------de token (Command).
+/*	Cada pedaço do texto lido vira um token com um destes tipos:
 	CMD_EOF    = fim do texto            CMD_NL     = quebra de linha
 	CMD_NUMBER = número (1000)           CMD_ID     = nome de estado/autômato (q0)
 	CMD_CHAR   = símbolo ('a')           CMD_STRING = fita ("1011")
@@ -180,52 +177,71 @@ static const size_t RESV_ACTIONS_SIZE = sizeof(ReservedAction) / sizeof(Reserved
 
 
 // ---------- Funções do lexer (texto -> tokens) ----------
-Token			tokenize(Command type, const char* lex, size_t n, const char* base);			// cria token do tipo type com lex de tamanho de 'n' (base é usada para calcular coluna)
-Token			tokenizeError(const char* msg, const char* lex, size_t n, const char* base);	// cria um token de erro (CMD_ERROR) com a mensagem msg
-const char*		tokenFindClosure(const char *w, char quote);									// procura o fechamento das aspas (quote) na linha; devolve NULL se não achar
-Command			tokenClassify(const char *word);												// palavra reservada: devolve o tipo; senão, CMD_ID
-Token			tokenNext(const char** curr, const char* base);									// lê o próximo token da linha (curr avança; base é o início da linha)
-void			tokenPrint(Token tok);															// imprime um token
-void			tokenArrPrint(TokenArray tokArr);												// imprime todos os tokens do arranjo
-void			tokenGetError(Token *tok, const char *msg);										// marca o token como erro, com a mensagem msg, e o imprime
+// cria token do tipo type com lex de tamanho de 'n' (base é usada para calcular coluna)
+Token	tokenize(Command type, 
+					const char* lex, 
+					size_t n, 
+					const char* base);
+					
+// cria um token de erro (CMD_ERROR) com a mensagem msg
+Token	tokenizeError(const char* msg, 
+						const char* lex, 
+						size_t n, 
+						const char* base);	
+						
+// procura fechamento das aspas na linha; devolve NULL se não achar
+const char*	tokenFindClosure(const char *w, char quote);
+
+// palavra reservada: devolve o tipo; senão, CMD_ID
+Command		tokenClassify(const char *word);
+
+// lê o próximo token da linha (curr avança; base é o início da linha)						
+Token		tokenNext(const char** curr, const char* base);
+
+// imprime um token.
+void		tokenPrint(Token tok);
+
+// imprime todos os tokens do arranjo
+void		tokenArrPrint(TokenArray tokArr);
+
+// marca o token como erro, com a mensagem msg, e o imprime							
+void			tokenGetError(Token *tok, const char *msg);
 
 // ---------- Funções do iterador (andar pelos tokens) ----------
-Token* 			tokenPeek(TokenIter* iter);														// olha o token atual sem avançar (NULL se acabou)
-Token* 			tokenConsume(TokenIter* iter);													// devolve o token atual e avança para o próximo
-bool 			tokenMatch(TokenIter* iter, Command type);										// se o token atual for do tipo pedido, avança e devolve true; senão, false
+Token* 			tokenPeek(TokenIter* iter); 				// olha o token atual sem avançar (NULL se acabou)
+Token* 			tokenConsume(TokenIter* iter); 				// devolve o token atual e avança para o próximo
+bool 			tokenMatch(TokenIter* iter, Command type); 	// se o token atual for do tipo pedido.
 
-Action			commandToAction(Command command);												// converte o tipo do primeiro token da linha na ação dela
+Action			commandToAction(Command command); 			// converte o tipo do primeiro token da linha na ação dela
 
 // ---------- Leitura de arquivo ----------
-void			TMLexer(TokenArray *tokArr, const char* line);									// divide uma linha em tokens e os guarda em tokArr
+void			TMLexer(TokenArray *tokArr, const char* line); // divide uma linha em tokens e os guarda em tokArr
 
 // ---------- Checagem de sintaxe: partes de uma instrução ----------
-bool			TMCheckLineEnd(TokenIter* iter);											// a linha terminou? (NL ou EOF)
-bool			TMCheckId(TokenIter* iter);													// espera um identificador (nome)
-bool			TMCheckNumber(TokenIter* iter);												// espera um número
-bool			TMCheckChar(TokenIter* iter);												// espera um símbolo entre aspas simples, ex.: '0'
-bool			TMCheckString(TokenIter* iter);												// espera uma fita entre aspas duplas, ex.: "1011"
+bool TMCheckLineEnd(TokenIter* iter);		// a linha terminou? (NL ou EOF)
+bool TMCheckId(TokenIter* iter);			// espera um identificador (nome)
+bool TMCheckNumber(TokenIter* iter);		// espera um número
+bool TMCheckChar(TokenIter* iter);			// espera um símbolo entre aspas simples, ex.: '0'
+bool TMCheckString(TokenIter* iter);		// espera uma fita entre aspas duplas, ex.: "1011"
 
 // ---------- Checagem de sintaxe: uma função por instrução ----------
 // Cada uma devolve true se a linha está correta (e avança), ou false (e volta ao início da linha).
-static inline bool	TMCheckBuild(TokenIter 		*iter);		// build <nome>
-static inline bool	TMCheckEndBuild(TokenIter	*iter);		// endbuild <NL>
-static inline bool	TMCheckState(TokenIter 		*iter);		// state <nome> [initial | accept | reject]
-static inline bool	TMCheckTask(TokenIter 		*iter);		// task <estado>, <símbolo>
-static inline bool	TMCheckEndTask(TokenIter	*iter);		// endtask <estado>
-static inline bool	TMCheckWrite(TokenIter 		*iter);		// write <símbolo>
-static inline bool	TMCheckMove(TokenIter 		*iter);		// move <left | right | stop>
-static inline bool	TMCheckBlank(TokenIter 		*iter);		// blank = <símbolo>
-static inline bool	TMCheckTape(TokenIter 		*iter);		// tape "<fita>" into <nome>
-static inline bool	TMCheckRun(TokenIter 		*iter);		// run <nome> [<fita>] [limit <número>]
-static inline bool	TMCheckLimit(TokenIter 		*iter);		// limit <número>
-static inline bool	TMCheckCheck(TokenIter 		*iter);		// check <nome>
-static inline bool	TMCheckHalt(TokenIter 		*iter);		// halt
+bool TMCheckBuild(TokenIter 	*iter);	// build <nome>
+bool TMCheckEndBuild(TokenIter*iter);	// endbuild <NL>
+bool TMCheckState(TokenIter 	*iter);	// state <nome> [initial | accept | reject]
+bool TMCheckTask(TokenIter 	*iter);		// task <estado>, <símbolo>
+bool TMCheckEndTask(TokenIter*iter);	// endtask <estado>
+bool TMCheckWrite(TokenIter 	*iter);	// write <símbolo>
+bool TMCheckMove(TokenIter 	*iter);		// move <left | right | stop>
+bool TMCheckBlank(TokenIter 	*iter);	// blank = <símbolo>
+bool TMCheckTape(TokenIter 	*iter);		// tape "<fita>" into <nome>
+bool TMCheckRun(TokenIter 	*iter);		// run <nome> [<fita>] [limit <número>]
+bool TMCheckLimit(TokenIter 	*iter);	// limit <número>
+bool TMCheckCheck(TokenIter 	*iter);	// check <nome>
+bool TMCheckHalt(TokenIter 	*iter);		// halt
 
 // ---------- Parser (tokens -> instruções) ----------
-Action			TMCheckFunction(TokenIter* iter);				// confere uma linha e devolve a ação dela (ACTION_ERROR se estiver errada)
-
-
+Action	TMCheckFunction(TokenIter* iter); // confere uma linha e devolve a ação dela (ACTION_ERROR se estiver errada)
 
 // ---------- Testes de caractere ----------
 // O (unsigned char) evita erro com acentos. IS_IDCHAR = letra, dígito ou "_" (vale dentro de um nome).

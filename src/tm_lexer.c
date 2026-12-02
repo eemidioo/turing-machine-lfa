@@ -296,7 +296,7 @@ bool		TMCheckString(TokenIter* iter)
 
 
 
-static inline bool	TMCheckBuild(TokenIter 	*iter)
+bool	TMCheckBuild(TokenIter 	*iter)
 {
 	size_t start = iter->index;
 
@@ -315,7 +315,7 @@ static inline bool	TMCheckBuild(TokenIter 	*iter)
 		iter->index = start;
 		return false;
 }
-static inline bool	TMCheckEndBuild(TokenIter	*iter)
+bool	TMCheckEndBuild(TokenIter	*iter)
 {
 	size_t start = iter->index;
 
@@ -333,7 +333,7 @@ static inline bool	TMCheckEndBuild(TokenIter	*iter)
 }
 
 
-static inline bool TMCheckState(TokenIter* iter)
+bool TMCheckState(TokenIter* iter)
 {
     size_t start = iter->index;
 
@@ -370,7 +370,7 @@ static inline bool TMCheckState(TokenIter* iter)
 		return false;
 }
 
-static inline bool TMCheckTask(TokenIter* iter)
+bool TMCheckTask(TokenIter* iter)
 {
     size_t start = iter->index;
 
@@ -395,7 +395,7 @@ static inline bool TMCheckTask(TokenIter* iter)
 		iter->index = start;
 		return false;
 }
-static inline bool	TMCheckEndTask(TokenIter	*iter)
+bool	TMCheckEndTask(TokenIter	*iter)
 {
 	size_t start = iter->index;
 
@@ -412,7 +412,7 @@ static inline bool	TMCheckEndTask(TokenIter	*iter)
 		return false;
 }
 
-static inline bool TMCheckWrite(TokenIter* iter)
+bool TMCheckWrite(TokenIter* iter)
 {
     size_t start = iter->index;
 
@@ -432,7 +432,7 @@ static inline bool TMCheckWrite(TokenIter* iter)
 		return false;
 }
 
-static inline bool TMCheckMove(TokenIter* iter)
+bool TMCheckMove(TokenIter* iter)
 {
     size_t start = iter->index;
 
@@ -457,7 +457,7 @@ static inline bool TMCheckMove(TokenIter* iter)
 		return false;
 }
 
-static inline bool TMCheckBlank(TokenIter* iter)
+bool TMCheckBlank(TokenIter* iter)
 {
     size_t start = iter->index;
 
@@ -477,7 +477,7 @@ static inline bool TMCheckBlank(TokenIter* iter)
 		return false;
 }
 
-static inline bool TMCheckTape(TokenIter* iter)
+bool TMCheckTape(TokenIter* iter)
 {
     size_t start = iter->index;
 
@@ -504,7 +504,7 @@ static inline bool TMCheckTape(TokenIter* iter)
 }
 
 
-static inline bool TMCheckRun(TokenIter* iter)
+bool TMCheckRun(TokenIter* iter)
 {
     size_t start = iter->index;
 
@@ -518,7 +518,7 @@ static inline bool TMCheckRun(TokenIter* iter)
 		return false;
 }
 
-static inline bool TMCheckLimit(TokenIter* iter)
+bool TMCheckLimit(TokenIter* iter)
 {
     size_t start = iter->index;
 
@@ -538,7 +538,7 @@ static inline bool TMCheckLimit(TokenIter* iter)
 		return false;
 }
 
-static inline bool TMCheckCheck(TokenIter* iter)
+bool TMCheckCheck(TokenIter* iter)
 {
     size_t start = iter->index;
 
@@ -555,7 +555,7 @@ static inline bool TMCheckCheck(TokenIter* iter)
 		return false;
 }
 
-static inline bool TMCheckHalt(TokenIter* iter)
+bool TMCheckHalt(TokenIter* iter)
 {
     size_t start = iter->index;
 

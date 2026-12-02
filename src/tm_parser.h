@@ -76,22 +76,24 @@ typedef struct
 	size_t errors;			// quantas linhas com erro foram encontradas
 } InstList;
 
-int 			TMReadLine(FILE* file, char** line, size_t *cap);								// lê uma linha do arquivo: 1 = leu, 0 = fim do arquivo, -1 = erro
-int				TMReadFile(const char* path);													// lê o arquivo .tm, gera os tokens e os mostra: 1 = ok, 0 = erro
+int 			TMReadLine(FILE* file, char** line, size_t *cap); 	// lê uma linha do arquivo: 1 = leu, 0 = fim do arquivo, -1 = erro
+int				TMReadFile(const char* path);						// lê o arquivo .tm, gera os tokens e os mostra: 1 = ok, 0 = erro
 
-static size_t	TMLineOf(TokenIter* iter, size_t index);		// número da linha (a partir de 1) do token na posição index
-static void		TMReportError(TokenIter* iter);					// mostra o erro da linha atual (léxico ou de sintaxe)
-static void		TMSkipLine(TokenIter* iter);					// pula o resto da linha com erro para continuar a análise
-static bool 	TMReadParam(TokenIter* iter,   Command expected,  char* dest,  size_t capacity);
+size_t	TMLineOf(TokenIter* iter, size_t index);		// número da linha (a partir de 1) do token na posição index
+void	TMReportError(TokenIter* iter);					// mostra o erro da linha atual (léxico ou de sintaxe)
+void	TMSkipLine(TokenIter* iter);					// pula o resto da linha com erro para continuar a análise
+bool 	TMReadParam(TokenIter* iter,   Command expected,  char* dest,  size_t capacity);
 
-static bool		TMParseBuild(TokenIter* iter, Instruction* inst);
-static bool		TMParseState(TokenIter* iter, Instruction* inst);
-static bool		TMParseWrite(TokenIter* iter, Instruction* inst);
-static bool		TMParseMove(TokenIter* iter, Instruction* inst);
-static bool		TMParseTask(TokenIter* iter, Instruction* inst);
-static bool		TMParseTape(TokenIter* iter, Instruction* inst);
-static bool		TMParseBlank(TokenIter* iter, Instruction* inst);
-static bool		TMParseLimit(TokenIter* iter, Instruction* inst);
+// ===== Funções de parser =====
+
+bool	TMParseBuild(TokenIter* iter, Instruction* inst); // comando<build> id. ... comando<endbuild>
+bool	TMParseState(TokenIter* iter, Instruction* inst); // comando<state> id condicao.
+bool	TMParseWrite(TokenIter* iter, Instruction* inst); // comando<write> char.
+bool	TMParseMove(TokenIter* iter, Instruction* inst);  // comando<move> 	direcao.
+bool	TMParseTask(TokenIter* iter, Instruction* inst);  // comando<task> 	id(state) char(chave) ... comando<endtask> id(state)
+bool	TMParseTape(TokenIter* iter, Instruction* inst);  // comando<tape> 	string comando<into> id(build).
+bool	TMParseBlank(TokenIter* iter, Instruction* inst); // comando<blank>.
+bool	TMParseLimit(TokenIter* iter, Instruction* inst); // comando<limit> number.
 
 InstList		TMParseFunction(TokenIter* iter);				// percorre todos os tokens e monta a lista de instruções
 void			TMGetInstructions(InstList list);				// imprime  toda a lista de instruções.
