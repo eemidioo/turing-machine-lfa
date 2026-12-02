@@ -42,7 +42,8 @@ build divisivelPor3
     endtask qAccept
 endbuild
 
-tape "110110" into divisivelPor3
-# Outros testes (descomente se quiser rodar):
-# tape "10101" into divisivelPor3
-# tape "1010" into divisivelPor3
+# -- Testes de fitas ---
+
+tape "1010" into divisivelPor3 		# teste 1
+tape "10101" into divisivelPor3   	# teste 2
+tape "110110" into divisivelPor3  	# teste 3

@@ -111,7 +111,8 @@ build palindromo
     endtask q0
 endbuild
 
+# -- Testes de fitas ---
+
 tape "abba" into palindromo
-# Outros testes (troque o texto acima para testar):
-# Aceita : "", "a", "aba", "abba", "ababa"
-# Rejeita: "ab", "aab", "abbaa"
+tape "aba" into palindromo
+tape "abbaa" into palindromo

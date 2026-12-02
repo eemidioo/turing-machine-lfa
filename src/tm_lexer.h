@@ -180,7 +180,7 @@ static const size_t RESV_ACTIONS_SIZE = sizeof(ReservedAction) / sizeof(Reserved
 
 
 // ---------- Funções do lexer (texto -> tokens) ----------
-Token			tokenize(Command type, const char* lex, size_t n, const char* base);	// cria token do tipo type com lex de tamanho de 'n' (base é usada para calcular coluna)
+Token			tokenize(Command type, const char* lex, size_t n, const char* base);			// cria token do tipo type com lex de tamanho de 'n' (base é usada para calcular coluna)
 Token			tokenizeError(const char* msg, const char* lex, size_t n, const char* base);	// cria um token de erro (CMD_ERROR) com a mensagem msg
 const char*		tokenFindClosure(const char *w, char quote);									// procura o fechamento das aspas (quote) na linha; devolve NULL se não achar
 Command			tokenClassify(const char *word);												// palavra reservada: devolve o tipo; senão, CMD_ID
